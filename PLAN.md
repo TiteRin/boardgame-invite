@@ -39,7 +39,7 @@ Le but : avoir la CI/CD **avant** d'écrire la moindre fonctionnalité.
 
 ✅ Fini quand : un `git push` met le site à jour tout seul.
 
-> 💬 **À discuter :** ajouter aussi une étape de tests/lint dans la CI ? Un environnement de preview par PR ?
+> ✅ **Décidé :** vérification des types (`tsc --noEmit`) dans la CI avant le deploy. Pas de preview par PR pour l'instant.
 
 ---
 
