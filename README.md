@@ -1,5 +1,8 @@
 # Boardgame Invite - Votre nouvelle invitation pour des soirées jeux de société
 
+[![Deploy](https://github.com/TiteRin/boardgame-invite/actions/workflows/deploy.yml/badge.svg)](https://github.com/TiteRin/boardgame-invite/actions/workflows/deploy.yml)
+
+
 ## Objectifs
 À la manière d’un [Framadate](https://framadate.org/abc/fr/) ou d’un [WhoBrings](https://whobrings.com/), Boardgame Invite propose de créer une page pour inviter vos ami·es à vos soirées jeux de société, et idéalement, éviter le moment où on passe 30 minutes à expliquer des règles avant que quelqu’un ne dise "on verra avec le premier tour". 
 
