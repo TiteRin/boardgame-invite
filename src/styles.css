@@ -1,13 +1,34 @@
 
 @import "tailwindcss";
+@import '@fontsource-variable/jost';
+@import '@fontsource-variable/outfit';
+@import '@fontsource/balsamiq-sans';
+@import '@fontsource/balsamiq-sans/700.css';
+
 
 html,
-body,
-#app {
+body {
   min-height: 100%;
 }
 
-body {
-  margin: 0;
-}
+@theme {
+  --color-crimson-violet: #5F0F40;
+  --color-deep-crimson: #9A031E;
+  --color-princeton-orange: #FB8B24;
+  --color-autumn-leaf: #E36414;
+  --color-dark-teal: #0F4C5C;
+  --color-cream: #F2EDE3;
+  --color-ink: #1C120D;
 
+  --font-outfit: 'Outfit Variable', sans-serif;
+  --font-jost: 'Jost Variable', sans-serif;
+  --font-balsamiq: 'Balsamiq Sans', cursive, sans-serif;
+
+  --color-primary: var(--color-crimson-violet);
+  --color-secondary: var(--color-deep-crimson);
+  --color-accent: var(--color-dark-teal);
+  --color-surface: var(--color-cream);
+
+  --font-sans: var(--font-outfit);
+  --font-display: var(--font-balsamiq);
+}

@@ -39,8 +39,8 @@ function Home() {
     };
 
     return (
-        <div className="p-8">
-            <h1 className="text-4xl font-bold">Welcome to Boardgame Invite</h1>
+        <div className="p-8 flex flex-col gap-1">
+            <h1 className="text-4xl font-bold font-display text-center">Boardgame Invite</h1>
             <form onSubmit={handleSubmit}>
                 <p className={"flex flex-row gap-1"}>
                     <label htmlFor="event-name">Nom de votre soirée</label>
