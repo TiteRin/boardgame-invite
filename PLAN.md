@@ -68,9 +68,9 @@ Modèle sans comptes, façon Framadate : l'admin garde un lien secret, les amis 
 
 - [x] Installer Vitest (config séparée `vitest.config.ts`), script `npm test`, étape `npm test` dans la CI
 - [x] TDD : `src/lib/event-input.ts` (validation du titre + génération des ids) piloté par `event-input.test.ts`
-- [ ] Route `/` : formulaire « titre de la soirée »
+- [x] Route `/` : formulaire « titre de la soirée »
 - [x] Server function `createEvent` : génère `id` court + `adminToken` (`crypto.randomUUID()`), insère, renvoie le token
-- [ ] Redirection vers `/admin/$token`
+- [x] Redirection vers `/admin/$token`
 - [ ] Route `/admin/$token` : loader qui charge la soirée par token (404 sinon)
 - [ ] Afficher le lien public `/e/$id` avec un bouton « Copier »
 - [ ] Message clair : « garde cette page en favori, c'est ton seul accès »
