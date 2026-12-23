@@ -12,10 +12,41 @@ body {
 }
 
 @theme {
-  --color-crimson-violet: #5F0F40;
+  --color-crimson-violet-100: #F1A7D5;
+  --color-crimson-violet-200: #DE2B99;
+  --color-crimson-violet-300: #B01C77;
+  --color-crimson-violet-400: #7C1354;
+  --color-crimson-violet-500: #5F0F40;
+  --color-crimson-violet-600: #580E3C;
+  --color-crimson-violet-700: #470B30;
+  --color-crimson-violet-800: #350824;
+  --color-crimson-violet-900: #230518;
+
+
+  --color-princeton-orange-100: #FEEAD7;
+  --color-princeton-orange-200: #FDCA9B;
+  --color-princeton-orange-300: #FCAB5F;
+  --color-princeton-orange-400: #FBA04B;
+  --color-princeton-orange-500: #FB8B24;
+  --color-princeton-orange-600: #DC6D04;
+  --color-princeton-orange-700: #A04F03;
+  --color-princeton-orange-800: #643102;
+  --color-princeton-orange-900: #291400;
+
+
+  --color-autumn-leaf-100: #FADAC6;
+  --color-autumn-leaf-200: #F4AA7C;
+  --color-autumn-leaf-300: #F09156;
+  --color-autumn-leaf-400: #ED7931;
+  --color-autumn-leaf-500: #E36414;
+  --color-autumn-leaf-600: #BC5210;
+  --color-autumn-leaf-700: #71310A;
+  --color-autumn-leaf-800: #4B2107;
+  --color-autumn-leaf-900: #251003;
+
+
+
   --color-deep-crimson: #9A031E;
-  --color-princeton-orange: #FB8B24;
-  --color-autumn-leaf: #E36414;
   --color-dark-teal: #0F4C5C;
   --color-cream: #F2EDE3;
   --color-ink: #1C120D;
@@ -24,8 +55,15 @@ body {
   --font-jost: 'Jost Variable', sans-serif;
   --font-balsamiq: 'Balsamiq Sans', cursive, sans-serif;
 
-  --color-primary: var(--color-crimson-violet);
-  --color-secondary: var(--color-deep-crimson);
+  --color-primary-500: var(--color-crimson-violet-500);
+  --color-primary-700: var(--color-crimson-violet-700);
+  --color-primary-300: var(--color-crimson-violet-300);
+  
+  --color-secondary-300: var(--color-autumn-leaf-300);
+  --color-secondary-500: var(--color-autumn-leaf-500);
+  --color-secondary-700: var(--color-autumn-leaf-700);
+
+
   --color-accent: var(--color-dark-teal);
   --color-surface: var(--color-cream);
 
