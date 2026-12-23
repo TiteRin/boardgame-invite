@@ -43,17 +43,17 @@ Le but : avoir la CI/CD **avant** d'écrire la moindre fonctionnalité.
 
 ---
 
-## Étape 1 : Base de données (≈ 1 h 30)
+## Étape 1 : Base de données (≈ 1 h 30) ✅
 
-- [ ] `npx wrangler d1 create boardgame-invite` → copier le binding dans `wrangler.jsonc` (nom : `DB`)
-- [ ] Installer Drizzle : `npm i drizzle-orm` et `npm i -D drizzle-kit`
-- [ ] Écrire le schéma `src/db/schema.ts` :
+- [x] `npx wrangler d1 create boardgame-invite` → copier le binding dans `wrangler.jsonc` (nom : `DB`)
+- [x] Installer Drizzle : `npm i drizzle-orm` et `npm i -D drizzle-kit`
+- [x] Écrire le schéma `src/db/schema.ts` :
   - `events` : `id` (public), `adminToken` (secret, unique), `title`, `createdAt`
   - `games` : `id`, `eventId` → events (`onDelete: 'cascade'`), `name`, `minPlayers`, `maxPlayers`, `duration` (min), `description`
   - `game_links` : `id`, `gameId` → games (`onDelete: 'cascade'`), `category` (`rules` | `tutorial` | `other`), `url`, `label` (optionnel), `position`
-- [ ] Générer la migration : `npx drizzle-kit generate`
-- [ ] L'appliquer en local : `npx wrangler d1 migrations apply boardgame-invite --local`
-- [ ] Ajouter à la CI : `wrangler d1 migrations apply boardgame-invite --remote` **avant** le deploy
+- [x] Générer la migration : `npx drizzle-kit generate`
+- [x] L'appliquer en local : `npx wrangler d1 migrations apply boardgame-invite --local`
+- [x] Ajouter à la CI : `wrangler d1 migrations apply boardgame-invite --remote` **avant** le deploy
 
 ✅ Fini quand : la table existe en local et en ligne (`wrangler d1 execute ... --command "select * from games"`).
 
@@ -66,16 +66,21 @@ Le but : avoir la CI/CD **avant** d'écrire la moindre fonctionnalité.
 
 Modèle sans comptes, façon Framadate : l'admin garde un lien secret, les amis reçoivent un lien public.
 
+- [ ] Installer Vitest (config séparée `vitest.config.ts`), script `npm test`, étape `npm test` dans la CI
+- [ ] TDD : `src/lib/event-input.ts` (validation du titre + génération des ids) piloté par `event-input.test.ts`
 - [ ] Route `/` : formulaire « titre de la soirée »
 - [ ] Server function `createEvent` : génère `id` court + `adminToken` (`crypto.randomUUID()`), insère, renvoie le token
 - [ ] Redirection vers `/admin/$token`
 - [ ] Route `/admin/$token` : loader qui charge la soirée par token (404 sinon)
 - [ ] Afficher le lien public `/e/$id` avec un bouton « Copier »
 - [ ] Message clair : « garde cette page en favori, c'est ton seul accès »
+- [ ] « Mes soirées » : enregistrer `{ id, adminToken, title }` dans `localStorage` à la création, les lister sur `/`
+- [ ] Ouvrir un lien admin absent de « Mes soirées » l'y ajoute (ex. lien reçu sur un autre appareil)
+- [ ] Bouton pour retirer une soirée de « Mes soirées » (ne la supprime pas en base)
 
 ✅ Fini quand : on crée une soirée en ligne et on retombe dessus via le lien admin.
 
-> 💬 **À discuter :** lien admin seul, ou vrai login (magic link par mail, OAuth) ? Que faire si l'admin perd son lien ?
+> ✅ **Décidé :** lien admin secret + liste « Mes soirées » en `localStorage`. Envoi du lien par mail envisageable plus tard (colonne `email`).
 
 ---
 
