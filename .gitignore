@@ -15,3 +15,6 @@ todos.json
 /.idea/boardgame-invite.iml
 /.idea/modules.xml
 /.idea/vcs.xml
+
+*storybook.log
+storybook-static
