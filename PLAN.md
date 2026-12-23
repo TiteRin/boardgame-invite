@@ -66,10 +66,10 @@ Le but : avoir la CI/CD **avant** d'écrire la moindre fonctionnalité.
 
 Modèle sans comptes, façon Framadate : l'admin garde un lien secret, les amis reçoivent un lien public.
 
-- [ ] Installer Vitest (config séparée `vitest.config.ts`), script `npm test`, étape `npm test` dans la CI
-- [ ] TDD : `src/lib/event-input.ts` (validation du titre + génération des ids) piloté par `event-input.test.ts`
+- [x] Installer Vitest (config séparée `vitest.config.ts`), script `npm test`, étape `npm test` dans la CI
+- [x] TDD : `src/lib/event-input.ts` (validation du titre + génération des ids) piloté par `event-input.test.ts`
 - [ ] Route `/` : formulaire « titre de la soirée »
-- [ ] Server function `createEvent` : génère `id` court + `adminToken` (`crypto.randomUUID()`), insère, renvoie le token
+- [x] Server function `createEvent` : génère `id` court + `adminToken` (`crypto.randomUUID()`), insère, renvoie le token
 - [ ] Redirection vers `/admin/$token`
 - [ ] Route `/admin/$token` : loader qui charge la soirée par token (404 sinon)
 - [ ] Afficher le lien public `/e/$id` avec un bouton « Copier »

@@ -11,8 +11,8 @@ export type CreateEventInput = z.infer<typeof createEventSchema>;
 
 export const generateEventIds = (): { id: string, adminToken: string } => {
 
-    const adminToken = crypto.randomUUID();
     const id = crypto.randomUUID().replaceAll("-", "").slice(0, 10);
+    const adminToken = crypto.randomUUID();
 
     return {
         id,
