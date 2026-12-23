@@ -94,7 +94,9 @@ Modèle sans comptes, façon Framadate : l'admin garde un lien secret, les amis 
 
 ✅ Fini quand : l'admin gère sa liste de jeux en ligne.
 
-> 💬 **À discuter :** librairie de validation (Zod, Valibot) ou validation à la main ? Pré-remplir les infos depuis BoardGameGeek ?
+> ✅ **Décidé (23/12/2026) :** Zod, adopté dès l'étape 2. Schémas partagés client/serveur, passés directement à `.validator()`.
+>
+> 💬 **À discuter :** pré-remplir les infos depuis BoardGameGeek ?
 
 ---
 

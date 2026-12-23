@@ -11,3 +11,7 @@ dist-ssr
 .vinxi
 __unconfig*
 todos.json
+/.idea/.gitignore
+/.idea/boardgame-invite.iml
+/.idea/modules.xml
+/.idea/vcs.xml
