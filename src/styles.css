@@ -54,3 +54,33 @@ body {
   --text-title--line-height: 1.2;
   --text-title--font-weight: 800;
 }
+
+@utility tone-plum {
+  --tone: var(--color-plum);
+  --tone-edge: var(--color-plum-edge);
+  --tone-on: var(--color-cream);
+}
+
+@utility tone-petrol {
+  --tone: var(--color-petrol);
+  --tone-edge: var(--color-petrol-edge);
+  --tone-on: var(--color-cream);
+}
+
+@utility tone-amber {
+  --tone: var(--color-amber);
+  --tone-edge: var(--color-amber-edge);
+  --tone-on: var(--color-ink);
+}
+
+@utility tone-crimson {
+  --tone: var(--color-crimson);
+  --tone-edge: var(--color-crimson-edge);
+  --tone-on: var(--color-cream);
+}
+
+@utility tone-orange {
+  --tone: var(--color-orange);
+  --tone-edge: var(--color-orange-edge);
+  --tone-on: var(--color-ink);
+}
