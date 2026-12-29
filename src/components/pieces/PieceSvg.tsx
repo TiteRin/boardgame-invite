@@ -10,7 +10,8 @@ const sizes = {
 
 export type PieceProps = {
     tone?: Tone;
-    size?: keyof typeof sizes
+    size?: keyof typeof sizes;
+    inverted?: boolean;
 };
 
 type PieceSvgProps = PieceProps & {
@@ -19,15 +20,17 @@ type PieceSvgProps = PieceProps & {
 }
 
 
-const PieceSvg = ({tone, size = "md", children}: PieceSvgProps) => (
+const PieceSvg = ({tone, size = "md", inverted = false, children}: PieceSvgProps) => (
     <svg
         viewBox="0 0 64 64"
         aria-hidden="true"
         className={clsx(
             toneClass[tone],
             sizes[size],
-            "shrink-0 overflow-visible fill-(--tone)",
-            "drop-shadow-[0_4px_0_var(--tone-edge)]"
+            "shrink-0 overflow-visible fill-(--piece)",
+            inverted
+                ? "[--piece:var(--tone-on)] [--piece-mark:var(--tone)]"
+                : "[--piece:var(--tone)] [--piece-mark:var(--tone-on)] drop-shadow-[0_4px_0_var(--tone-edge)]"
         )}
     >
         {children}
