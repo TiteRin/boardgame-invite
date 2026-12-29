@@ -1,39 +1,40 @@
 import { clsx } from 'clsx'
-import type {ButtonHTMLAttributes, ReactNode} from "react";
+import type {ButtonHTMLAttributes} from "react";
+import {toneClass} from "#/lib/tone.ts";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-    children: ReactNode;
-    variant?: "primary" | "secondary"
-}
-
-const Button = (
-    {
-        children,
-        variant = "primary",
-        className,
-        ...props
-    }: ButtonProps) => {
-
-    const isDisabled = props.disabled;
-    const isPrimary = !isDisabled && variant === "primary";
-    const isSecondary = !isDisabled && variant === "secondary";
-
-    return (
-        <button className={clsx(
-            "p-2 px-4 rounded-md flex flex-row gap-1",
-            "transition duration-200 ease-in-out",
-            "focus-visible:outline-2 focus-visible:outline-offset-2",
-            !isDisabled && "active:scale-95 active:outline-2 active:outline-offset-2",
-            isPrimary && "text-cream bg-primary-500 hover:bg-primary-300 focus-visible:bg-primary-300 focus-visible:outline-primary-300",
-            isSecondary && "text-ink bg-secondary-500 hover:bg-secondary-300 focus-visible:bg-secondary-300 focus-visible:outline-secondary-300",
-            isDisabled && "bg-taupe-300 text-taupe-600 font-light focus-visible:outline-none active:outline-none",
-            className
-            )}
-                {...props}
-        >
-            {children}
-        </button>
-    );
+type ButtonVariant = "primary" | "paper" | "ghost";
+type ButtonStyle = {
+    variant?: ButtonVariant;
+    className?: string;
 };
+
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & ButtonStyle;
+
+const base = clsx(
+    "inline-flex items-center justify-center gap-2",
+    "min-h-13 px-6 py-3 rounded-control font-bold cursor-pointer",
+    "transition duration-100 motion-reduce:transition-none",
+    "focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-petrol",
+    "disabled:bg-sand disabled:text-ink-soft disabled:cursor-not-allowed"
+);
+
+const edge = clsx(
+    "mb-1.5 shadow-[0_6px_0_0]",
+    "hover:translate-y-px hover:shadow-[0_5px_0_0]",
+    "active:translate-y-1.5 active:shadow-none",
+    "disabled:translate-y-0 disabled:shadow-none"
+);
+
+const variants: Record<ButtonVariant, string> = {
+    primary: clsx(edge, toneClass.orange, "bg-(--tone) text-(--tone-on) shadow-(color:--tone-edge)"),
+    paper: clsx(edge, "bg-paper text-ink shadow-sand"),
+    ghost: clsx("text-petrol underline decoration-2 underline-offset-4 hover:decoration-3")
+};
+
+export const buttonClass = ({ variant = 'primary', className } : ButtonStyle = {}) => clsx(base, variants[variant], className);
+
+const Button = ({ variant, className, type = 'button', ...props}: ButtonProps) => (
+    <button type={type} className={buttonClass({ variant, className })} {...props} />
+)
 
 export default Button;

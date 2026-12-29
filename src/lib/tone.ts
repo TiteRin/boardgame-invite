@@ -1,4 +1,4 @@
-export const toneList = ['petrol', 'orange', 'crimson', 'amber', 'plum'] as const;
+export const toneList = ['petrol', 'amber', 'crimson', 'orange', 'plum'] as const;
 export type Tone = (typeof toneList)[number];
 export const toneClass: Record<Tone, string> = {
     petrol: 'tone-petrol',
