@@ -9,9 +9,9 @@ import Jeton from "#/components/pieces/Jeton.tsx";
 
 const pieceByTone: Record<Tone, ComponentType<PieceProps>> = {
     'petrol': Pion,
-    'amber': Carte,
+    'orange': Carte,
     'crimson': De,
-    'orange': Tuile,
+    'amber': Tuile,
     'plum': Jeton,
 }
 

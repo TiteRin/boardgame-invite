@@ -10,38 +10,20 @@ const meta = preview.meta({
 });
 
 export const Default = meta.story({
-    args: {
-        placeholder: "Première soirée de 2027"
-    },
-});
+    render: () => {
 
-export const WithError = meta.story({
-    args: {
-        error: "Le nom est obligatoire"
+        const label = "Nom de la soirée";
+
+        return (
+            <div className="flex flex-col gap-4">
+                <Field label={label}/>
+                <Field label={label} required/>
+                <Field label={label} hint={"e.g. La Revanche de la Belle"}/>
+                <Field label={label} error={"Donne un nom à ce jeu"}/>
+                <Field label={label} disabled/>
+                <Field label={label} hint={"e.g. La Revanche de la Belle"} error={"Donne un nom à ce jeu"} required/>
+            </div>
+        )
     }
 });
-
-export const WithHint = meta.story({
-    args: {
-        hint: "e.g. \"Soirée Aventuriers du Rail\" ou \"Les coincheurs contre-attaquent !\""
-    }
-});
-
-export const Disabled = meta.story({
-    args: {
-        disabled: true,
-    }
-});
-
-export const Required = meta.story({
-    args: {
-        required: true
-    }
-})
-
-export const Vertical = meta.story({
-    args: {
-        orientation: "col"
-    }
-})
 
