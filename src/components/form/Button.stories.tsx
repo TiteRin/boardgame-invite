@@ -1,6 +1,6 @@
-import preview from '../../.storybook/preview';
+import preview from '../../../.storybook/preview.tsx';
 
-import Button, { buttonClass } from './Button';
+import Button, { buttonClass } from './Button.tsx';
 
 const meta = preview.meta({
     title: 'Design System/Composants/Boutons',

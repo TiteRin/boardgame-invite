@@ -1,6 +1,6 @@
-import preview from '../../.storybook/preview';
+import preview from '../../../.storybook/preview.tsx';
 
-import Field from './Field';
+import Field from './Field.tsx';
 
 const meta = preview.meta({
     component: Field,
