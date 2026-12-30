@@ -2,6 +2,7 @@ import preview from '../../../.storybook/preview.tsx';
 
 import Field from './Field.tsx';
 import Textarea from './Textarea.tsx';
+import LinkField from "#/components/form/LinkField.tsx";
 
 const meta = preview.meta({
     title: 'Design System/Composants/Formulaire'
@@ -59,4 +60,23 @@ export const Textareas = meta.story({
         )
     }
 });
+
+export const LinkFields = meta.story({
+    name: "LinkField",
+    render: () => {
+
+        const types = {rules: "Règles", tutorial: "Vidéo", other: "Autre"};
+
+        return (
+            <div className="flex flex-col gap-4">
+                <LinkField label="Lien 1" name="link-1" types={types}/>
+                <LinkField label="Lien 2" name="link-2" types={types} defaultType="tutorial"
+                           defaultUrl="https://www.youtube.com/watch?v=une-adresse-assez-longue"/>
+                <LinkField label="Lien 3" name="link-3" types={types} hint="Une vidéo, un PDF ou un site"/>
+                <LinkField label="Lien 4" name="link-4" types={types} defaultUrl="regles.pdf"
+                           error="L’adresse doit commencer par https://"/>
+            </div>
+        )
+    }
+})
 

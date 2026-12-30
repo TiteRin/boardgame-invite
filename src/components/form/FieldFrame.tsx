@@ -4,7 +4,7 @@ import type {ReactNode} from "react";
 
 type FieldFrameProps = {
     id: string;
-    label: string;
+    label?: string;
     required: boolean;
     children: ReactNode;
     hint?: string;
@@ -37,12 +37,14 @@ const FieldFrame = (
 
     return (
         <div className={clsx("flex flex-col gap-2")}>
-            <label htmlFor={id} className={clsx("text-ink font-bold flex flex-row gap-1 items-center text-lg")}>
-                {label}
-                {!required && (
-                    <span className={"text-ink-soft font-light text-base"}>facultatif</span>
-                )}
-            </label>
+            {label && (
+                <label htmlFor={id} className={clsx("text-ink font-bold flex flex-row gap-1 items-center text-lg")}>
+                    {label}
+                    {!required && (
+                        <span className={"text-ink-soft font-light text-base"}>facultatif</span>
+                    )}
+                </label>
+            )}
             <div className="flex flex-col gap-1 grow">
                 {children}
                 {hint && (
