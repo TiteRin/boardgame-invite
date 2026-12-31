@@ -28,6 +28,20 @@ export const Ghost = meta.story({
     },
 });
 
+export const Cream = meta.story({
+    args: {
+        variant: 'cream',
+        children: 'Bouton crème',
+    },
+});
+
+export const Petit = meta.story({
+    args: {
+        size: 'sm',
+        children: 'Petit bouton',
+    },
+});
+
 export const Disabled = meta.story({
     args: {
         children: 'Bouton désactivé',

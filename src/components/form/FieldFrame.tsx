@@ -36,9 +36,9 @@ const FieldFrame = (
     }: FieldFrameProps) => {
 
     return (
-        <div className={clsx("flex flex-col gap-2")}>
+        <div className={clsx("flex min-w-0 flex-col gap-2")}>
             {label && (
-                <label htmlFor={id} className={clsx("text-ink font-bold flex flex-row gap-1 items-center text-lg")}>
+                <label htmlFor={id} className={clsx("text-ink font-bold flex flex-row flex-wrap gap-x-1 items-center text-lg")}>
                     {label}
                     {!required && (
                         <span className={"text-ink-soft font-light text-base"}>facultatif</span>
@@ -53,7 +53,7 @@ const FieldFrame = (
             </div>
             {error && (
                 <p id={`${id}-error`}
-                   className={clsx("text-crimson font-bold")}
+                   className={clsx("text-crimson font-bold motion-safe:animate-nudge")}
                    role="alert"
                 >
                     {error}

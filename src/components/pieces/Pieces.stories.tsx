@@ -18,7 +18,7 @@ export const Tokens = meta.story({
                     const className = toneClass[tone];
                     const Piece = pieceByTone[tone];
                     return (
-                        <div key={tone} className="flex flex-row gap-4 items-center">
+                        <div key={tone} className="flex flex-row flex-wrap gap-4 items-center">
                             {
                                 sizes.map(size => (
                                     <div className={clsx(className, "flex flex-row gap-2")} key={`${tone}-${size}`}>

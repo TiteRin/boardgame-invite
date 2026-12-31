@@ -6,6 +6,8 @@ const sizes = {
     sm: 'size-7',
     md: 'size-11',
     lg: 'size-12',
+    xl: 'size-16',
+    '2xl': 'size-21',
 }
 
 export type PieceProps = {

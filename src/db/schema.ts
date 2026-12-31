@@ -5,6 +5,21 @@ export const events = sqliteTable('events', {
 	id: text().primaryKey(),
 	adminToken: text().notNull().unique(),
 	title: text().notNull(),
+	// Vides à la création : l'admin les remplit ensuite sur « Prépare ta soirée ».
+	hostName: text(),
+	/** Au format `2027-01-16`. */
+	date: text(),
+	place: text(),
+	createdAt: integer({mode: 'timestamp' }).notNull().default(sql`(unixepoch())`),
+});
+
+/** Les outils externes de la soirée : sondage de dates, liste d'apports… */
+export const eventLinks = sqliteTable('event_links', {
+	id: integer().primaryKey({ autoIncrement: true }),
+	eventId: text().notNull().references(() => events.id, { onDelete: 'cascade' }),
+	url: text().notNull(),
+	category: text({ enum: ['date', 'items', 'other'] }).notNull().default('other'),
+	position: integer().notNull().default(0),
 	createdAt: integer({mode: 'timestamp' }).notNull().default(sql`(unixepoch())`),
 });
 
@@ -31,6 +46,8 @@ export const gameLinks = sqliteTable('game_links', {
 
 export type Event = typeof events.$inferSelect;
 export type NewEvent = typeof events.$inferInsert;
+export type EventLink = typeof eventLinks.$inferSelect;
+export type NewEventLink = typeof eventLinks.$inferInsert;
 export type Game = typeof games.$inferSelect;
 export type NewGame = typeof games.$inferInsert;
 export type GameLink = typeof gameLinks.$inferSelect;

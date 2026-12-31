@@ -61,7 +61,7 @@ const LinkField = <T extends string>(
                 <p id={`${id}-hint`} className="text-ink-soft text-base">{hint}</p>
             )}
             {error && (
-                <p id={`${id}-error`} className="text-crimson font-bold" role="alert">{error}</p>
+                <p id={`${id}-error`} className="text-crimson font-bold motion-safe:animate-nudge" role="alert">{error}</p>
             )}
         </div>
     );
