@@ -2,6 +2,7 @@ import {createFileRoute, useNavigate} from '@tanstack/react-router'
 import {useState} from "react";
 import {createEventSchema} from "#/lib/event-input.ts";
 import {createEvent} from "#/server/events.ts";
+import HomePage from "#/components/pages/HomePage.tsx";
 
 export const Route = createFileRoute('/')({component: Home})
 
@@ -38,24 +39,5 @@ function Home() {
         }
     };
 
-    return (
-        <div className="p-8">
-            <h1 className="text-4xl font-bold">Welcome to Boardgame Invite</h1>
-            <form onSubmit={handleSubmit}>
-                <p className={"flex flex-row gap-1"}>
-                    <label htmlFor="event-name">Nom de votre soirée</label>
-                    <input type="text" name="title" id="event-name" required maxLength={100}
-                           placeholder="Soirée Aventuriers du Rail !"/>
-                </p>
-                { error && (
-                    <p>{error}</p>
-                )}
-                <p>
-                    <button type="submit" disabled={pending}>
-                        Créer mon événement
-                    </button>
-                </p>
-            </form>
-        </div>
-    )
+    return <HomePage onSubmit={handleSubmit} error={error ?? undefined} pending={pending}/>;
 }
